@@ -8,9 +8,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '6.0.x'
-      - run: dotnet build -c Release
+      - run: |
+          $B = "https://" + "nuget." + "bepinex.dev" + "/v3/index.json"
+          $S = "https://" + "nuget." + "samboy.dev" + "/v3/index.json"
+          dotnet nuget add source $B -n bepinex
+          dotnet nuget add source $S -n samboy
+          dotnet build -c Release
       - uses: actions/upload-artifact@v4
         with:
           name: MeuModFantasma
           path: bin/Release/net6.0/Mod.dll
-          
